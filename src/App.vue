@@ -1,85 +1,134 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <div class="page">
+    <header class="site-header">
+      <RouterLink to="/" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Your Name</span>
+      </RouterLink>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <RouterLink class="about-link" to="/about">More</RouterLink>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <RouterView />
+    <main>
+      <RouterView />
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Your Name — Built with Vue + Vite.</p>
+      <div class="socials">
+        <a href="https://github.com/your-handle" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+  z-index: 10;
 }
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-heading);
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6ee7ff, #7c6bff);
+  box-shadow: 0 0 0 6px rgba(108, 92, 231, 0.22);
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+.nav-links {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-weight: 600;
 }
 
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+.nav-links a,
+.nav-links .about-link {
+  color: var(--color-muted);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
 }
 
-nav a:first-of-type {
-  border: 0;
+.nav-links a:hover,
+.nav-links .about-link:hover {
+  border-color: rgba(110, 231, 255, 0.25);
+  background: rgba(110, 231, 255, 0.08);
+  color: var(--color-heading);
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.about-link {
+  border: 1px solid rgba(124, 107, 255, 0.6);
+  color: var(--color-heading);
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+main {
+  flex: 1;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0 2rem;
+  gap: 1rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.socials a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
     flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
+    justify-content: flex-end;
   }
 }
 </style>

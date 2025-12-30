@@ -1,6 +1,21 @@
 # website
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal site built with Vue 3 + Vite. Update the copy and links in `src/App.vue` and
+`src/views/HomeView.vue` to make it yours.
+
+## Deploying to GitHub Pages
+
+1. Set the correct base path in `vite.config.ts`:
+   - For `username.github.io` repos, use `/`.
+   - For `username.github.io/repo`, use `/repo/`.
+2. Build and deploy:
+   ```sh
+   npm run build
+   npm run preview # optional local check
+   ```
+3. Push the `dist` folder to the `gh-pages` branch or enable GitHub Pages to build from `dist` via CI.
+   A simple option is to add a GitHub Actions workflow that runs `npm ci && npm run build` and deploys
+   `dist` to `gh-pages`.
 
 ## Recommended IDE Setup
 
